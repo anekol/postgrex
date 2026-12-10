@@ -1,8 +1,8 @@
 defmodule Postgrex.Mixfile do
   use Mix.Project
 
-  @source_url "https://github.com/elixir-ecto/postgrex"
-  @version "0.23.0"
+  @source_url "https://github.com/anekol/postgrex"
+  @version "0.23.0+anekol.1"
 
   def project do
     [
@@ -40,7 +40,7 @@ defmodule Postgrex.Mixfile do
   defp docs do
     [
       source_url: @source_url,
-      source_ref: "v#{@version}",
+      source_ref: "review/indeterminate-sync-warning-20261211",
       main: "readme",
       extras: ["README.md", "CHANGELOG.md"],
       skip_undefined_reference_warnings_on: ["CHANGELOG.md"],

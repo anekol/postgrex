@@ -3536,6 +3536,12 @@ defmodule Postgrex.Protocol do
     s
   end
 
+  # A cancelled synchronous replication wait can precede CommandComplete.
+  # It leaves the write's durability uncertain, so it cannot be a successful result.
+  defp handle_msg(_s, _status, msg_notice(fields: %{severity: "WARNING"} = fields)) do
+    raise Postgrex.Error, postgres: fields
+  end
+
   defp handle_msg(s, _status, msg_notice(fields: fields)) do
     update_in(s.messages, &[fields | &1])
   end
